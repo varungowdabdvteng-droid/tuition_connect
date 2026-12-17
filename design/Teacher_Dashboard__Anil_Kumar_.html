@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard — TuitionConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ae228891f9f6471===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'secondary-blue': '#3B82F6',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#14213D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2A1700',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex">
+
+    <!-- Teacher Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-outline flex-col justify-between min-h-screen">
+      <div class="p-md flex flex-col gap-md">
+        <a href="../public-homepage/TuitionConnectHomepage.html" class="flex items-center gap-2.5 px-2 py-1">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-title text-title-md text-navy">TuitionConnect</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Teacher sidebar">
+          <a href="TeacherDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Dashboard</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span>My Profile</span>
+          </a>
+          <a href="#verification" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span><span>Verification</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Verified</span>
+          </a>
+          <a href="#advertisements" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span><span>My Advertisements</span>
+          </a>
+          <a href="#create-ad" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span><span>Create Advertisement</span>
+          </a>
+          <a href="#demo-requests" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span><span>Demo Requests</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">4</span>
+          </a>
+          <a href="#bookings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">book_online</span><span>Booking Requests</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span><span>My Students</span>
+          </a>
+          <a href="#schedule" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span><span>Class Schedule</span>
+          </a>
+          <a href="#attendance" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span><span>Attendance</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span><span>Assignments</span>
+          </a>
+          <a href="#tests" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span><span>Tests &amp; Results</span>
+          </a>
+          <a href="#materials" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span><span>Study Materials</span>
+          </a>
+          <a href="#progress" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span><span>Student Progress</span>
+          </a>
+          <a href="#parent-chat" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span><span>Parent Communication</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-md border-t border-outline">
+        <a href="../public-homepage/TuitionConnectHomepage.html" class="flex items-center gap-3 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-sm text-navy">Teacher Dashboard</h1>
+        <div class="flex items-center gap-md">
+          <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span>Verified Educator</span>
+          </span>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApvqsDh0VhUQQa6y3AFlu9C1ltBsN2iVVB_nrowwn-ti8MmnOG2YnVlAgrBI1cJNeY8SIIhE-fal_zyaSVFgr3GDrMuh5jNPnU-yd6eY_GOAMucPWXGev0HR3_ANLKYS5otsRMtGLW8QaTWNtfduH-G6oMLpW3Sm-Mlu0ERHv4sM9tS7f39_LdXgRBOZkkkc2NZaBOW10PnAKLszXcTBizSx8YRTuPg1C0CPv0ZnAjNJleqwjB" alt="Anil Kumar" class="w-9 h-9 rounded-full object-cover border border-outline" data-stitch-original-src="c4c44017e96d4365===../../images/teacher_anil.jpg">
+            <div class="hidden md:block">
+              <p class="font-label text-label-lg text-navy leading-tight">Anil Kumar</p>
+              <p class="font-label text-label-md text-secondary-text">Mathematics • Shivamogga</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md lg:p-xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-navy">Welcome back, Anil!</h2>
+            <p class="font-body text-body-md text-secondary-text">Manage your tuition advertisements, demo requests, and student progress.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Create Advertisement</span>
+          </button>
+        </div>
+
+        <!-- 4 Summary KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Active Students</p>
+            <p class="font-headline text-headline-md text-navy tabular-nums mt-1">18</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Total Bookings</p>
+            <p class="font-headline text-headline-md text-navy tabular-nums mt-1">24</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Pending Requests</p>
+            <p class="font-headline text-headline-md text-warning tabular-nums mt-1">4</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Classes This Week</p>
+            <p class="font-headline text-headline-md text-primary tabular-nums mt-1">14</p>
+          </article>
+        </div>
+
+        <!-- Pending Demo Requests + Advertisement Status -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <section id="demo-requests" class="lg:col-span-6 bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+            <h3 class="font-title text-title-md text-navy">Pending Demo Requests</h3>
+            <div class="divide-y divide-outline">
+              <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div>
+                  <p class="font-title text-title-md text-navy">Sneha Kulkarni • Class 10 (ICSE)</p>
+                  <p class="font-body text-body-md text-secondary-text">Mathematics • Live Online • Thu, 6:00 PM</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Accept</button>
+                  <button type="button" class="px-3 py-1.5 rounded border border-outline-strong text-on-surface-variant font-label text-label-md">Decline</button>
+                </div>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div>
+                  <p class="font-title text-title-md text-navy">Arjun Gowda • Class 12 (CBSE)</p>
+                  <p class="font-body text-body-md text-secondary-text">Mathematics • Home Tuition • Sat, 10:00 AM</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Accept</button>
+                  <button type="button" class="px-3 py-1.5 rounded border border-outline-strong text-on-surface-variant font-label text-label-md">Decline</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="advertisements" class="lg:col-span-6 bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+            <h3 class="font-title text-title-md text-navy">My Advertisements</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline text-secondary-text">
+                    <th class="py-2 pr-3 font-label text-label-md">Title</th>
+                    <th class="py-2 pr-3 font-label text-label-md">Fees</th>
+                    <th class="py-2 font-label text-label-md">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr>
+                    <td class="py-3 pr-3 font-medium text-navy">Class 10 CBSE Maths Mastery</td>
+                    <td class="py-3 pr-3 text-on-surface-variant tabular-nums">₹2,000/mo</td>
+                    <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Approved</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-medium text-navy">Class 12 Calculus &amp; Vectors</td>
+                    <td class="py-3 pr-3 text-on-surface-variant tabular-nums">₹2,500/mo</td>
+                    <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending Approval</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-medium text-navy">Class 9 ICSE Foundation</td>
+                    <td class="py-3 pr-3 text-on-surface-variant tabular-nums">₹1,800/mo</td>
+                    <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Draft</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Student Management Table -->
+        <section id="students" class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-navy">Enrolled Students &amp; Progress</h3>
+            <span class="font-label text-label-md text-secondary-text">Quick Attendance &amp; Progress Update</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline text-secondary-text">
+                  <th class="py-2 pr-4 font-label text-label-md">Student Name</th>
+                  <th class="py-2 pr-4 font-label text-label-md">Class &amp; Board</th>
+                  <th class="py-2 pr-4 font-label text-label-md">Attendance</th>
+                  <th class="py-2 pr-4 font-label text-label-md">Progress</th>
+                  <th class="py-2 font-label text-label-md text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-navy">Rahul Kumar</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Class 10 • CBSE</td>
+                  <td class="py-3 pr-4 text-success tabular-nums">94.5%</td>
+                  <td class="py-3 pr-4 text-navy tabular-nums">82%</td>
+                  <td class="py-3 text-right"><button type="button" class="px-3 py-1.5 rounded border border-outline-strong text-primary hover:bg-primary-container font-label text-label-md">Update Progress</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-navy">Ananya Bhat</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Class 11 • State Board</td>
+                  <td class="py-3 pr-4 text-success tabular-nums">90.0%</td>
+                  <td class="py-3 pr-4 text-navy tabular-nums">76%</td>
+                  <td class="py-3 text-right"><button type="button" class="px-3 py-1.5 rounded border border-outline-strong text-primary hover:bg-primary-container font-label text-label-md">Update Progress</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

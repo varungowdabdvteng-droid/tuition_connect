@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Tuition — TuitionConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ae228891f9f6471===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'secondary-blue': '#3B82F6',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#14213D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2A1700',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../public-homepage/TuitionConnectHomepage.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-title text-title-md text-navy">TuitionConnect</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-lg" aria-label="Marketplace navigation">
+          <a href="../public-homepage/TuitionConnectHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Home</a>
+          <a href="FindTuitionMarketplace.html" class="font-label text-label-lg text-primary">Find Tuition</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Student Dashboard</a>
+          <a href="../parent-dashboard/ParentDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Parent Portal</a>
+        </nav>
+        <div class="flex items-center gap-sm">
+          <a href="../student-parent-portal/StudentParentPortal.html" class="px-4 py-2 rounded border border-outline-strong bg-surface text-on-surface hover:bg-surface-variant font-label text-label-lg">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md lg:px-xl py-xl">
+      <!-- Breadcrumb & Header -->
+      <div class="mb-lg flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div>
+          <p class="font-label text-label-md text-secondary-text mb-1">Home / Find Tuition</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy">Find the Right Tuition for You</h1>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span id="compare-pill" class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">Compare: 0 / 3</span>
+          <button id="open-compare-btn" type="button" class="px-4 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg">Compare Selected</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <!-- Left Filter Sidebar -->
+        <aside class="lg:col-span-3 bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between pb-sm border-b border-outline">
+            <h2 class="font-title text-title-md text-navy">Search Filters</h2>
+            <button id="reset-filters-btn" type="button" class="font-label text-label-md text-primary hover:underline">Reset All</button>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Class</span>
+            <select id="filter-class" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">All Classes (8th–12th)</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Education Board</span>
+            <select id="filter-board" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">All Boards</option>
+              <option value="CBSE">CBSE</option>
+              <option value="ICSE">ICSE</option>
+              <option value="Karnataka State Board">Karnataka State Board</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Subject</span>
+            <select id="filter-subject" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">All Subjects</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Teaching Mode</span>
+            <select id="filter-mode" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">All Modes</option>
+              <option value="Home Tuition">Home Tuition</option>
+              <option value="Tuition Centre">Tuition Centre</option>
+              <option value="Live Online">Live Online</option>
+              <option value="Recorded Course">Recorded Course</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Location</span>
+            <select id="filter-location" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">All Cities</option>
+              <option value="Shivamogga">Shivamogga</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mysuru">Mysuru</option>
+              <option value="Mangaluru">Mangaluru</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Min Fee (₹)</span>
+              <input id="filter-min-fee" type="number" placeholder="1000" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Max Fee (₹)</span>
+              <input id="filter-max-fee" type="number" placeholder="5000" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Minimum Experience</span>
+            <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option>Any Experience</option>
+              <option>3+ Years</option>
+              <option>5+ Years</option>
+              <option>10+ Years</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Minimum Rating</span>
+            <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option>Any Rating</option>
+              <option>4.5 ★ &amp; above</option>
+              <option>4.0 ★ &amp; above</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Availability</span>
+            <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option>Any Slot</option>
+              <option>Weekday Evenings (4 PM – 8 PM)</option>
+              <option>Morning Batches (6 AM – 8 AM)</option>
+              <option>Weekends</option>
+            </select>
+          </label>
+        </aside>
+
+        <!-- Main Results Area -->
+        <section class="lg:col-span-9 flex flex-col gap-lg">
+          <!-- Search + Sort + View Bar -->
+          <div class="bg-surface border border-outline rounded-md p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[20px] text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Search by teacher name, subject, or locality (e.g. Anil Kumar, Shivamogga)..." class="w-full rounded border border-outline-strong bg-surface pl-10 pr-3 py-2 text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <select id="sort-select" aria-label="Sort results" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="rating">Sort: Highest Rating</option>
+                <option value="fee-asc">Fees: Low to High</option>
+                <option value="fee-desc">Fees: High to Low</option>
+                <option value="exp">Experience: Most Years</option>
+              </select>
+              <div class="inline-flex rounded border border-outline overflow-hidden">
+                <button id="view-grid-btn" type="button" aria-label="Grid view" class="px-2.5 py-2 bg-primary-container text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                </button>
+                <button id="view-list-btn" type="button" aria-label="List view" class="px-2.5 py-2 bg-surface text-on-surface-variant hover:bg-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <p id="results-count" class="font-body text-body-md text-secondary-text tabular-nums">Showing 4 verified demonstration teachers</p>
+          </div>
+
+          <!-- Teacher Results Grid -->
+          <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <!-- Card 1: Anil Kumar -->
+            <article class="teacher-card bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md" data-name="Anil Kumar" data-subject="Mathematics" data-location="Shivamogga" data-fee="2000" data-exp="8" data-rating="4.9" data-mode="Home Tuition Live Online">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrApvqsDh0VhUQQa6y3AFlu9C1ltBsN2iVVB_nrowwn-ti8MmnOG2YnVlAgrBI1cJNeY8SIIhE-fal_zyaSVFgr3GDrMuh5jNPnU-yd6eY_GOAMucPWXGev0HR3_ANLKYS5otsRMtGLW8QaTWNtfduH-G6oMLpW3Sm-Mlu0ERHv4sM9tS7f39_LdXgRBOZkkkc2NZaBOW10PnAKLszXcTBizSx8YRTuPg1C0CPv0ZnAjNJleqwjB" alt="Anil Kumar" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="c4c44017e96d4365===../../images/teacher_anil.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Anil Kumar</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Sc. Mathematics • 8 yrs exp</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Mathematics</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Classes 9–12</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">CBSE &amp; ICSE</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Mode:</strong> Home &amp; Live Online</p>
+                  <p><strong class="text-navy">Location:</strong> Shivamogga</p>
+                  <p><strong class="text-navy">Availability:</strong> 4 PM – 8 PM</p>
+                  <p class="tabular-nums"><strong class="text-navy">Rating:</strong> ★ 4.9 (42)</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-title text-title-md text-navy tabular-nums">₹2,000/month</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="fav-btn w-9 h-9 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label="Add to favorites">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                    </button>
+                    <button type="button" class="compare-btn px-3 py-1.5 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-md">Compare</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <a href="../student-dashboard/StudentDashboard.html" class="text-center px-3 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg">View Profile</a>
+                  <button type="button" class="demo-btn px-3 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Request Demo</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Priya Sharma -->
+            <article class="teacher-card bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md" data-name="Priya Sharma" data-subject="Science Chemistry Biology" data-location="Bengaluru" data-fee="1500" data-exp="6" data-rating="4.8" data-mode="Tuition Centre Live Online">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGTBfJzX_by4cMIKpOyhdLgHxEyAazJSL03sIavFTbuR6NcbRoHjND8U7hqKWYrBaVIpG-8uvBTKMfJdenzjmh36nd5SCGtzDJWh2wKOjHGHREL49JarpDlHDswpAmlqlWVb1lvXDZEn1xuKM_1sqhGt73nMeGtnJV9ZSSJOJx8i-5FVXP01m6rc_JNzdUU0UzasKlZnuj3NJ1Weg5lEhJ8UZNZmLBJWsYjGsWr9B1Ro-ALn05Gw" alt="Priya Sharma" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="95e945c2d1433aaf===../../images/teacher_priya.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Priya Sharma</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Sc. Chemistry, B.Ed • 6 yrs exp</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Science &amp; Chemistry</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Classes 8–10</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">CBSE &amp; State</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Mode:</strong> Centre &amp; Online</p>
+                  <p><strong class="text-navy">Location:</strong> Bengaluru</p>
+                  <p><strong class="text-navy">Availability:</strong> 5 PM – 8 PM</p>
+                  <p class="tabular-nums"><strong class="text-navy">Rating:</strong> ★ 4.8 (36)</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-title text-title-md text-navy tabular-nums">₹1,500/month</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="fav-btn w-9 h-9 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label="Add to favorites">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                    </button>
+                    <button type="button" class="compare-btn px-3 py-1.5 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-md">Compare</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <a href="../student-dashboard/StudentDashboard.html" class="text-center px-3 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg">View Profile</a>
+                  <button type="button" class="demo-btn px-3 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Request Demo</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Rajesh Rao -->
+            <article class="teacher-card bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md" data-name="Rajesh Rao" data-subject="Physics Computer Science" data-location="Mysuru" data-fee="3000" data-exp="11" data-rating="4.9" data-mode="Tuition Centre Recorded Course">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXnQSdtAPTa4QSmoHjcsCf4ZZmgToUIwoN8Dkda2XTNqL2K0QiGYsD6n9UsjWpoOE5qMxbdNtVAHiq8dXRaTmdYLdGtriN60Ea6I5e3bpa5HO3Z8xyjANBhkQlD0Rtuey3EJlhQvEes3Wkez632QdvxYHyz5ckMgwqpiJZOXmJgQLLzdLvtaOVQ-VuGMOto4I2jgP3lGtEgZfC-L94vgCK1fuAAFOt1maOEwh2pZPTsWiU--1J6Bub" alt="Rajesh Rao" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="9dcf20a95fa44623===../../images/teacher_rajesh.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Rajesh Rao</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Tech Physics • 11 yrs exp</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Physics &amp; CS</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Classes 11–12</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">CBSE, ICSE &amp; State</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Mode:</strong> Centre &amp; Recorded</p>
+                  <p><strong class="text-navy">Location:</strong> Mysuru</p>
+                  <p><strong class="text-navy">Availability:</strong> 6 AM – 8 AM</p>
+                  <p class="tabular-nums"><strong class="text-navy">Rating:</strong> ★ 4.9 (58)</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-title text-title-md text-navy tabular-nums">₹3,000/month</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="fav-btn w-9 h-9 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label="Add to favorites">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                    </button>
+                    <button type="button" class="compare-btn px-3 py-1.5 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-md">Compare</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <a href="../student-dashboard/StudentDashboard.html" class="text-center px-3 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg">View Profile</a>
+                  <button type="button" class="demo-btn px-3 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Request Demo</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Meenakshi Hegde (Pending Verification - NOT shown as verified) -->
+            <article class="teacher-card bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md" data-name="Meenakshi Hegde" data-subject="English Kannada" data-location="Mangaluru" data-fee="1500" data-exp="4" data-rating="4.6" data-mode="Live Online">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-headline-sm">MH</div>
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Meenakshi Hegde</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.A. English • 4 yrs exp</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span class="font-label text-label-md">Verification Pending</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">English &amp; Kannada</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Classes 8–10</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">Karnataka State</span>
+                </div>
+                <div class="grid grid-cols-2 gap-sm text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Mode:</strong> Live Online</p>
+                  <p><strong class="text-navy">Location:</strong> Mangaluru</p>
+                  <p><strong class="text-navy">Availability:</strong> Weekends</p>
+                  <p class="tabular-nums"><strong class="text-navy">Rating:</strong> ★ 4.6 (14)</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-title text-title-md text-navy tabular-nums">₹1,500/month</p>
+                  <div class="flex items-center gap-2">
+                    <button type="button" class="fav-btn w-9 h-9 rounded border border-outline bg-surface text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label="Add to favorites">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                    </button>
+                    <button type="button" class="compare-btn px-3 py-1.5 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-md">Compare</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                  <a href="../student-dashboard/StudentDashboard.html" class="text-center px-3 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg">View Profile</a>
+                  <button type="button" class="demo-btn px-3 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Request Demo</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty State (hidden by default) -->
+          <div id="empty-state" hidden class="bg-surface border border-outline rounded-md p-2xl text-center flex flex-col items-center gap-sm">
+            <span class="material-symbols-outlined text-[40px] text-secondary-text" aria-hidden="true">search_off</span>
+            <h3 class="font-headline text-headline-sm text-navy">No matching teachers found</h3>
+            <p class="font-body text-body-md text-secondary-text max-w-md">Try broadening your location, subject, or monthly fee range.</p>
+            <button id="empty-reset-btn" type="button" class="mt-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg">Reset Filters</button>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="flex items-center justify-between pt-md border-t border-outline" aria-label="Pagination">
+            <p class="font-body text-body-md text-secondary-text tabular-nums">Page 1 of 4</p>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="px-3 py-1.5 rounded border border-outline bg-surface text-secondary-text opacity-50 font-label text-label-md">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-navy hover:bg-surface-variant font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-navy hover:bg-surface-variant font-label text-label-md tabular-nums">3</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-navy hover:bg-surface-variant font-label text-label-md">Next</button>
+            </div>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <!-- Request Demo Modal -->
+    <div id="demo-modal" hidden class="fixed inset-0 z-50 bg-navy/50 flex items-center justify-center p-md">
+      <div class="bg-surface border border-outline rounded-md max-w-md w-full p-lg shadow-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-sm text-navy">Request Demo Class</h3>
+          <button id="close-demo-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded hover:bg-surface-variant flex items-center justify-center text-secondary-text">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="demo-teacher-name" class="font-body text-body-md text-on-surface-variant">Schedule a 30-minute introductory session.</p>
+        <form id="demo-form" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Preferred Date</span>
+            <input type="date" required class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Preferred Time Slot</span>
+            <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option>5:00 PM – 5:30 PM</option>
+              <option>6:00 PM – 6:30 PM</option>
+              <option>7:00 PM – 7:30 PM</option>
+            </select>
+          </label>
+          <div class="flex items-center justify-end gap-sm pt-sm">
+            <button id="cancel-demo-btn" type="button" class="px-4 py-2 rounded border border-outline-strong bg-surface text-navy font-label text-label-lg">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Confirm Demo Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const cards = Array.from(document.querySelectorAll('.teacher-card'));
+    const emptyState = document.getElementById('empty-state');
+    const countEl = document.getElementById('results-count');
+    let compareCount = 0;
+    const comparePill = document.getElementById('compare-pill');
+
+    function filterCards() {
+      const q = (searchInput.value || '').toLowerCase();
+      let visible = 0;
+      cards.forEach(c => {
+        const text = (c.dataset.name + ' ' + c.dataset.subject + ' ' + c.dataset.location).toLowerCase();
+        const show = !q || text.includes(q);
+        c.hidden = !show;
+        if (show) visible++;
+      });
+      emptyState.hidden = visible > 0;
+      countEl.textContent = `Showing ${visible} demonstration teachers`;
+    }
+    searchInput.addEventListener('input', filterCards);
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      filterCards();
+    });
+    document.getElementById('empty-reset-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      filterCards();
+    });
+
+    document.querySelectorAll('.compare-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.added === '1') {
+          btn.dataset.added = '0';
+          btn.textContent = 'Compare';
+          compareCount = Math.max(0, compareCount - 1);
+        } else if (compareCount < 3) {
+          btn.dataset.added = '1';
+          btn.textContent = 'Added ✓';
+          compareCount++;
+        }
+        comparePill.textContent = `Compare: ${compareCount} / 3`;
+      });
+    });
+
+    const modal = document.getElementById('demo-modal');
+    document.querySelectorAll('.demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.closest('.teacher-card').dataset.name;
+        document.getElementById('demo-teacher-name').textContent = `Schedule a 30-minute demo class with ${name}.`;
+        modal.hidden = false;
+      });
+    });
+    document.getElementById('close-demo-modal').addEventListener('click', () => modal.hidden = true);
+    document.getElementById('cancel-demo-btn').addEventListener('click', () => modal.hidden = true);
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.hidden = true;
+    });
+  </script>
+
+
+</body></html>

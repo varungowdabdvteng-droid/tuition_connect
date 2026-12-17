@@ -1,0 +1,321 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public profile record for a TuitionConnect user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["student", "parent", "teacher"] },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "city": { "type": "string", "maxLength": 80 },
+        "board": { "type": "string", "maxLength": 60 },
+        "className": { "type": "string", "maxLength": 30 },
+        "inviteCode": { "type": "string", "maxLength": 24, "pattern": "^(TC-STU-[A-Z0-9]{4,10})?$" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "avatarUrl", "city", "board", "className", "inviteCode", "seeded", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly owner-only PII subcollection document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "locality": { "type": "string", "maxLength": 120 },
+        "schoolName": { "type": "string", "maxLength": 140 },
+        "relationship": { "type": "string", "maxLength": 40 },
+        "preferredMode": { "type": "string", "maxLength": 40 },
+        "subjectsInterest": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "phone", "locality", "schoolName", "relationship", "preferredMode", "subjectsInterest", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin allowlist marker document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "TeacherPublic": {
+      "title": "TeacherPublic",
+      "description": "Public, non-PII educator directory profile displayed in the marketplace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "qualification": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "experienceYears": { "type": "number" },
+        "subjects": { "type": "array", "description": "Up to 8 subjects taught" },
+        "classes": { "type": "array", "description": "Up to 5 class levels (8-12)" },
+        "boards": { "type": "array", "description": "Up to 3 education boards" },
+        "modes": { "type": "array", "description": "Up to 4 teaching modes" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "monthlyFee": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "teachingDescription": { "type": "string", "maxLength": 1200 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["Pending", "Under Review", "Verified", "Rejected", "Correction Required"] },
+        "demoAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "qualification", "experienceYears", "subjects", "classes", "boards", "modes", "city", "monthlyFee", "availability", "bio", "teachingDescription", "avatarUrl", "rating", "reviewCount", "verificationStatus", "demoAvailable", "createdAt", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Teacher tuition listing with admin moderation lifecycle.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "board": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "mode": { "type": "string", "enum": ["Home Tuition", "Tuition Centre", "Live Online", "Recorded Course"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "monthlyFee": { "type": "number" },
+        "availability": { "type": "string", "maxLength": 120 },
+        "maxStudents": { "type": "number" },
+        "experienceYears": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draft", "Pending Approval", "Approved", "Rejected", "Suspended"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "ownerId", "teacherName", "title", "description", "className", "board", "subject", "mode", "city", "monthlyFee", "availability", "maxStudents", "experienceYears", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Demo class request or tuition booking between student and teacher.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["demo", "tuition"] },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "board": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "mode": { "type": "string", "enum": ["Home Tuition", "Tuition Centre", "Live Online", "Recorded Course"] },
+        "preferredDate": { "type": "string", "maxLength": 30 },
+        "timeSlot": { "type": "string", "maxLength": 60 },
+        "monthlyFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected", "Confirmed", "Completed", "Cancelled"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "studentId", "studentName", "teacherId", "teacherOwnerId", "teacherName", "subject", "className", "board", "mode", "preferredDate", "timeSlot", "monthlyFee", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Saved favorite teacher for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherId", "teacherName", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Internal parent-teacher communication message.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["parent", "teacher", "student"] },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderId", "senderName", "senderRole", "recipientId", "recipientName", "body", "read", "createdAt", "updatedAt"]
+    },
+    "ProgressUpdate": {
+      "title": "ProgressUpdate",
+      "description": "Academic progress entry published by a teacher.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "topicCovered": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "lessonsCompleted": { "type": "number" },
+        "totalLessons": { "type": "number" },
+        "homeworkStatus": { "type": "string", "enum": ["Completed", "In Progress", "Pending", "Late"] },
+        "testMarks": { "type": "number" },
+        "attendancePct": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 1000 },
+        "suggestions": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "teacherId", "teacherName", "subject", "topicCovered", "lessonsCompleted", "totalLessons", "homeworkStatus", "testMarks", "attendancePct", "feedback", "suggestions", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Platform complaint filed by a student or parent and moderated by admin.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "reporterRole": { "type": "string", "enum": ["student", "parent", "teacher"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "targetName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Open", "In Review", "Resolved"] },
+        "resolutionNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "reporterRole", "subject", "description", "targetName", "status", "resolutionNote", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified student review backed by a completed booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Published", "Hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "teacherId", "studentId", "studentName", "rating", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped notification entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["booking", "demo", "assignment", "test", "progress", "approval"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "ParentLink": {
+      "title": "ParentLink",
+      "description": "Approval-gated link connecting a parent to a student via invite code.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^TC-STU-[A-Z0-9]{4,10}$" },
+        "relationship": { "type": "string", "enum": ["Father", "Mother", "Legal Guardian"] },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "parentName", "studentId", "studentName", "inviteCode", "relationship", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrator action log.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document accessible only to the owning user or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role allowlist keyed by Firebase Auth UID."
+    },
+    "/teachers_public/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherPublic" },
+      "description": "Public educator directory listing (strictly no email/phone/home address)."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Teacher-created tuition advertisements gated by admin approval."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Demo requests and tuition bookings shared between student and teacher."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "User-saved favorite teachers."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Internal parent-teacher messages."
+    },
+    "/progress_updates/{updateId}": {
+      "schema": { "$ref": "#/entities/ProgressUpdate" },
+      "description": "Teacher-published student academic progress entries."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Platform complaints managed by administrators."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Student reviews restricted to completed bookings."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications."
+    },
+    "/parent_links/{linkId}": {
+      "schema": { "$ref": "#/entities/ParentLink" },
+      "description": "Invite-code parent-student linking requests requiring student approval."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit trail."
+    }
+  }
+}

@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TuitionConnect — Discover. Connect. Teach. Grow.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ae228891f9f6471===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'secondary-blue': '#3B82F6',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#14213D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2A1700',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+        <a href="TuitionConnectHomepage.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-navy leading-tight">TuitionConnect</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text hidden sm:block">Discover. Connect. Teach. Grow.</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-lg" aria-label="Main navigation">
+          <a href="TuitionConnectHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Home</a>
+          <a href="../find-tuition/FindTuitionMarketplace.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Find Tuition</a>
+          <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+          <a href="#why-tuitionconnect" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">About Us</a>
+          <a href="#footer" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-sm shrink-0">
+          <a href="../student-parent-portal/StudentParentPortal.html" class="inline-flex items-center justify-center px-4 py-2 rounded border border-outline-strong bg-surface text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login</span>
+          </a>
+          <a href="../student-parent-portal/StudentParentPortal.html?tab=register" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface text-navy">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-outline bg-surface px-md py-md flex flex-col gap-sm">
+        <a href="TuitionConnectHomepage.html" class="py-2 font-label text-label-lg text-primary">Home</a>
+        <a href="../find-tuition/FindTuitionMarketplace.html" class="py-2 font-label text-label-lg text-on-surface-variant">Find Tuition</a>
+        <a href="#how-it-works" class="py-2 font-label text-label-lg text-on-surface-variant">How It Works</a>
+        <a href="#why-tuitionconnect" class="py-2 font-label text-label-lg text-on-surface-variant">About Us</a>
+        <a href="#footer" class="py-2 font-label text-label-lg text-on-surface-variant">Contact</a>
+        <div class="pt-sm border-t border-outline flex flex-col gap-sm">
+          <a href="../student-parent-portal/StudentParentPortal.html" class="w-full text-center py-2.5 rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg">Login</a>
+          <a href="../student-parent-portal/StudentParentPortal.html?tab=register" class="w-full text-center py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 1: HERO -->
+      <section class="bg-surface border-b border-outline">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-lg">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Classes 8–12 • CBSE, ICSE &amp; Karnataka State Board</span>
+            </div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-navy text-balance">
+              Find the Right Tutor. Build a Better Future.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Discover trusted teachers, explore tuition opportunities and track your learning journey with TuitionConnect.
+            </p>
+            <div class="flex flex-wrap items-center gap-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="../find-tuition/FindTuitionMarketplace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Find Tuition</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="../teacher-dashboard/TeacherDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface text-primary border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Become a Teacher</span>
+              </a>
+            </div>
+            <div class="pt-md border-t border-outline grid grid-cols-3 gap-md">
+              <div>
+                <p class="font-headline text-headline-sm text-navy tabular-nums">100%</p>
+                <p class="font-body text-body-md text-secondary-text">Admin-Verified Tutors</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-sm text-navy tabular-nums">4 Modes</p>
+                <p class="font-body text-body-md text-secondary-text">Home, Centre &amp; Online</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-sm text-navy tabular-nums">Parent Sync</p>
+                <p class="font-body text-body-md text-secondary-text">Live Progress Tracking</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-primary-container border border-outline rounded-lg p-sm shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDG-gTszHExrqs3tr8D75eSgCDQSHKuhZR6esj-Hysxean91-j7Lx8aSEXLqosViznxV5EqnzQUrG9QDf9iI2TjT5-lPQjexHHyC8ChtHYuDMOTaVor_MChE8id3A0ZNbJ6YxnFhJecbNYeXTh-hewTdUXKRIaATs-9RD8qTPGlevvCwVEON2GBc_aHeFSkvuCx2oNw5vxw6aohyMPWvp1zc6ns4m81-Fp4YGJdpkLL7HUaPjfXEg" alt="Student learning mathematics with an encouraging tutor" class="w-full h-[360px] lg:h-[420px] object-cover rounded-md" data-stitch-original-src="6cbb5194538ec2cf===../../images/hero_learning.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: HOW IT WORKS -->
+      <section id="how-it-works" class="py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl">
+          <div class="max-w-2xl mb-xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy mb-2">How It Works</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Three simple steps from finding the right teacher to tracking academic growth.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+              <div class="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">travel_explore</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy">Discover Tuition</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Filter verified teachers by Class (8–12), Board (CBSE, ICSE, State), subject, locality, and monthly budget.</p>
+            </article>
+            <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+              <div class="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">handshake</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy">Connect with Teachers</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Compare up to three tutors side-by-side, request a free demo class, and confirm your tuition booking.</p>
+            </article>
+            <article class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+              <div class="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-navy">Learn and Track Progress</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Attend classes, submit assignments, take MCQ tests, and share real-time progress reports with parents.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TEACHING OPTIONS -->
+      <section class="py-2xl bg-surface border-y border-outline">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl">
+          <div class="max-w-2xl mb-xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy mb-2">Teaching Options</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Choose the learning format that fits your schedule and comfort.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-lg hover:border-primary hover:bg-primary-container transition-colors duration-state-change flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">home</span>
+              <h3 class="font-title text-title-md text-navy">Home Tuition</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Personalized one-on-one coaching at your home.</p>
+            </a>
+            <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-lg hover:border-primary hover:bg-primary-container transition-colors duration-state-change flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">apartment</span>
+              <h3 class="font-title text-title-md text-navy">Tuition Centres</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Structured small-batch classes in your locality.</p>
+            </a>
+            <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-lg hover:border-primary hover:bg-primary-container transition-colors duration-state-change flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">videocam</span>
+              <h3 class="font-title text-title-md text-navy">Live Online Classes</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Interactive live sessions from anywhere.</p>
+            </a>
+            <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-lg hover:border-primary hover:bg-primary-container transition-colors duration-state-change flex flex-col gap-sm">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">play_lesson</span>
+              <h3 class="font-title text-title-md text-navy">Recorded Courses</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Self-paced chapter lessons and revision notes.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WHY TUITIONCONNECT -->
+      <section id="why-tuitionconnect" class="py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl">
+          <div class="max-w-2xl mb-xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy mb-2">Why TuitionConnect</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Built for academic trust, transparent fees, and measurable student outcomes.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-success shrink-0" aria-hidden="true">verified_user</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Verified Teachers</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Every qualification document is reviewed by administrators before approval.</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">manage_search</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Easy Tuition Discovery</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Smart matching filters by board, class, locality, and availability.</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">event_available</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Demo Class Requests</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Schedule a trial session to evaluate teaching style before enrolling.</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">family_restroom</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Parent Progress Monitoring</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Authorized parents track attendance, test marks, and teacher feedback.</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">currency_rupee</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Transparent Fees</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Clear monthly fee structures upfront with no hidden platform surprises.</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-outline rounded-md p-lg flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">assessment</span>
+              <div>
+                <h3 class="font-title text-title-md text-navy mb-1">Student Learning Reports</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Downloadable printable academic reports for every subject and term.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 & 6: POPULAR CLASSES & SUBJECTS -->
+      <section class="py-2xl bg-surface border-y border-outline">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl flex flex-col gap-2xl">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-lg">Popular Classes</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md">
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-md hover:border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <p class="font-title text-title-md text-navy">Class 8</p>
+                <p class="font-body text-body-md text-secondary-text">Foundation</p>
+              </a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-md hover:border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <p class="font-title text-title-md text-navy">Class 9</p>
+                <p class="font-body text-body-md text-secondary-text">Pre-Board</p>
+              </a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-md hover:border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <p class="font-title text-title-md text-navy">Class 10</p>
+                <p class="font-body text-body-md text-secondary-text">Board Exams</p>
+              </a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-md hover:border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <p class="font-title text-title-md text-navy">Class 11</p>
+                <p class="font-body text-body-md text-secondary-text">PU / Senior Sec</p>
+              </a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="bg-background border border-outline rounded-md p-md hover:border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <p class="font-title text-title-md text-navy">Class 12</p>
+                <p class="font-body text-body-md text-secondary-text">Final Boards</p>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-lg">Subjects Covered</h2>
+            <div class="flex flex-wrap gap-sm">
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Mathematics</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Science</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Physics</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Chemistry</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Biology</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">English</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Social Science</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Kannada</a>
+              <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded-full border border-outline bg-background text-navy hover:border-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Computer Science</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FEATURED TEACHERS -->
+      <section class="py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl">
+          <div class="flex flex-wrap items-end justify-between gap-md mb-xl">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy mb-2">Featured Teachers</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Sample demonstration profiles of verified educators across Karnataka.</p>
+            </div>
+            <a href="../find-tuition/FindTuitionMarketplace.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+              <span>Browse All Teachers</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Teacher 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrApvqsDh0VhUQQa6y3AFlu9C1ltBsN2iVVB_nrowwn-ti8MmnOG2YnVlAgrBI1cJNeY8SIIhE-fal_zyaSVFgr3GDrMuh5jNPnU-yd6eY_GOAMucPWXGev0HR3_ANLKYS5otsRMtGLW8QaTWNtfduH-G6oMLpW3Sm-Mlu0ERHv4sM9tS7f39_LdXgRBOZkkkc2NZaBOW10PnAKLszXcTBizSx8YRTuPg1C0CPv0ZnAjNJleqwjB" alt="Anil Kumar" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="c4c44017e96d4365===../../images/teacher_anil.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Anil Kumar</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Sc. Mathematics • 8 yrs</p>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1.5 text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Subjects:</strong> Mathematics</p>
+                  <p><strong class="text-navy">Classes:</strong> 9, 10, 11, 12 (CBSE, ICSE)</p>
+                  <p><strong class="text-navy">Location:</strong> Shivamogga • Home &amp; Live Online</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-title text-title-md text-navy tabular-nums">₹2,000/month</p>
+                  <p class="font-label text-label-md text-secondary-text tabular-nums">★ 4.9 (42 reviews)</p>
+                </div>
+                <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Request Demo</a>
+              </div>
+            </article>
+
+            <!-- Teacher 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGTBfJzX_by4cMIKpOyhdLgHxEyAazJSL03sIavFTbuR6NcbRoHjND8U7hqKWYrBaVIpG-8uvBTKMfJdenzjmh36nd5SCGtzDJWh2wKOjHGHREL49JarpDlHDswpAmlqlWVb1lvXDZEn1xuKM_1sqhGt73nMeGtnJV9ZSSJOJx8i-5FVXP01m6rc_JNzdUU0UzasKlZnuj3NJ1Weg5lEhJ8UZNZmLBJWsYjGsWr9B1Ro-ALn05Gw" alt="Priya Sharma" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="95e945c2d1433aaf===../../images/teacher_priya.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Priya Sharma</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Sc. Chemistry, B.Ed • 6 yrs</p>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1.5 text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Subjects:</strong> Science, Chemistry, Biology</p>
+                  <p><strong class="text-navy">Classes:</strong> 8, 9, 10 (CBSE, State Board)</p>
+                  <p><strong class="text-navy">Location:</strong> Bengaluru • Tuition Centre &amp; Online</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-title text-title-md text-navy tabular-nums">₹1,500/month</p>
+                  <p class="font-label text-label-md text-secondary-text tabular-nums">★ 4.8 (36 reviews)</p>
+                </div>
+                <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Request Demo</a>
+              </div>
+            </article>
+
+            <!-- Teacher 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXnQSdtAPTa4QSmoHjcsCf4ZZmgToUIwoN8Dkda2XTNqL2K0QiGYsD6n9UsjWpoOE5qMxbdNtVAHiq8dXRaTmdYLdGtriN60Ea6I5e3bpa5HO3Z8xyjANBhkQlD0Rtuey3EJlhQvEes3Wkez632QdvxYHyz5ckMgwqpiJZOXmJgQLLzdLvtaOVQ-VuGMOto4I2jgP3lGtEgZfC-L94vgCK1fuAAFOt1maOEwh2pZPTsWiU--1J6Bub" alt="Rajesh Rao" class="w-14 h-14 rounded-full object-cover border border-outline" data-stitch-original-src="9dcf20a95fa44623===../../images/teacher_rajesh.jpg">
+                    <div>
+                      <h3 class="font-title text-title-md text-navy">Rajesh Rao</h3>
+                      <p class="font-body text-body-md text-secondary-text">M.Tech, Physics • 11 yrs</p>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1.5 text-body-md text-on-surface-variant">
+                  <p><strong class="text-navy">Subjects:</strong> Physics, Computer Science</p>
+                  <p><strong class="text-navy">Classes:</strong> 11, 12 (CBSE, ICSE, State)</p>
+                  <p><strong class="text-navy">Location:</strong> Mysuru • Bright Learning Academy</p>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-title text-title-md text-navy tabular-nums">₹3,000/month</p>
+                  <p class="font-label text-label-md text-secondary-text tabular-nums">★ 4.9 (58 reviews)</p>
+                </div>
+                <a href="../find-tuition/FindTuitionMarketplace.html" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Request Demo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CALL TO ACTION -->
+      <section class="py-2xl bg-navy text-on-navy">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-navy mb-2">Your Learning Journey Starts Here.</h2>
+            <p class="font-body text-body-lg text-primary-container">Join thousands of students, parents, and verified educators on TuitionConnect.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-md shrink-0">
+            <a href="../student-parent-portal/StudentParentPortal.html?tab=register" class="px-6 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Join as Student</a>
+            <a href="../teacher-dashboard/TeacherDashboard.html" class="px-6 py-3 rounded bg-surface text-navy hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">Join as Teacher</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 9: FOOTER -->
+    <footer id="footer" class="bg-surface border-t border-outline py-xl">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div>
+          <p class="font-title text-title-md text-navy">TuitionConnect</p>
+          <p class="font-body text-body-md text-secondary-text">Discover. Connect. Teach. Grow. • Demonstration Platform</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-lg font-body text-body-md text-on-surface-variant">
+          <a href="#why-tuitionconnect" class="hover:text-primary">About</a>
+          <a href="#footer" class="hover:text-primary">Contact</a>
+          <a href="#footer" class="hover:text-primary">Privacy Policy</a>
+          <a href="#footer" class="hover:text-primary">Terms and Conditions</a>
+          <a href="#footer" class="hover:text-primary">Help Centre</a>
+          <a href="../student-parent-portal/StudentParentPortal.html" class="hover:text-primary font-medium text-navy">Login</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-primary text-secondary-text">Admin Portal</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        menu.hidden = !menu.hidden;
+      });
+    }
+  </script>
+
+
+</body></html>

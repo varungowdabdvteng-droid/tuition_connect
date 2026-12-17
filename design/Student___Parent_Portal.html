@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student &amp; Parent Portal — TuitionConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ae228891f9f6471===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'secondary-blue': '#3B82F6',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#14213D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2A1700',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl h-16 flex items-center justify-between">
+        <a href="../public-homepage/TuitionConnectHomepage.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-title text-title-md text-navy">TuitionConnect</span>
+        </a>
+        <div class="flex items-center gap-md">
+          <a href="../teacher-dashboard/TeacherDashboard.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Teacher Portal</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Admin Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-md py-xl">
+      <div class="max-w-2xl w-full bg-surface border border-outline rounded-md p-lg lg:p-xl shadow-sm flex flex-col gap-lg">
+        <!-- Common Portal Entry Role Selector -->
+        <div class="text-center flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Student &amp; Parent Portal</h1>
+          <p class="font-body text-body-md text-secondary-text">Choose your role to sign in or create a dedicated account.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <button id="role-student-btn" type="button" class="p-md rounded-md border-2 border-primary bg-primary-container text-left flex items-center gap-3 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-navy">Continue as Student</p>
+              <p class="font-label text-label-md text-on-surface-variant">Classes, tests &amp; tutors</p>
+            </div>
+          </button>
+
+          <button id="role-parent-btn" type="button" class="p-md rounded-md border border-outline bg-surface hover:border-primary text-left flex items-center gap-3 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded bg-surface-variant text-navy flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">family_restroom</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-navy">Continue as Parent</p>
+              <p class="font-label text-label-md text-secondary-text">Monitor linked child</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mode Tabs: Login vs Register -->
+        <div class="flex border-b border-outline">
+          <button id="tab-login" type="button" class="flex-1 py-2.5 border-b-2 border-primary font-label text-label-lg text-primary">Sign In</button>
+          <button id="tab-register" type="button" class="flex-1 py-2.5 border-b-2 border-transparent font-label text-label-lg text-secondary-text hover:text-navy">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Email Address</span>
+            <input type="email" required placeholder="rahul.kumar@student.in" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Password</span>
+            <div class="relative">
+              <input id="login-pw" type="password" required placeholder="Enter your password" class="w-full rounded border border-outline-strong bg-surface pr-10 text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <button type="button" data-toggle-pw="login-pw" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary-text hover:text-navy">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+          <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Sign In to Student Dashboard</button>
+        </form>
+
+        <!-- Student Registration Form -->
+        <form id="student-register-form" hidden class="flex flex-col gap-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Full Name</span>
+              <input type="text" required placeholder="Rahul Kumar" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Mobile Number</span>
+              <input type="tel" required placeholder="+91 98450 12345" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-navy">Email Address</span>
+            <input type="email" required placeholder="rahul.kumar@student.in" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Password</span>
+              <input id="stu-pw" type="password" required placeholder="Minimum 8 characters" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <span id="pw-strength" class="font-label text-label-md text-secondary-text">Strength: Enter password</span>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Confirm Password</span>
+              <input type="password" required placeholder="Re-enter password" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Class</span>
+              <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option selected>Class 10</option>
+                <option>Class 11</option>
+                <option>Class 12</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Education Board</span>
+              <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>CBSE</option>
+                <option>ICSE</option>
+                <option>Karnataka State Board</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">School Name (Optional)</span>
+              <input type="text" placeholder="National Public School" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">City</span>
+              <input type="text" placeholder="Shivamogga" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Locality</span>
+              <input type="text" placeholder="Gopala Extension" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Subjects of Interest</span>
+              <input type="text" placeholder="Mathematics, Science" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Preferred Teaching Mode</span>
+              <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>Home Tuition</option>
+                <option>Tuition Centre</option>
+                <option>Live Online</option>
+                <option>Recorded Course</option>
+              </select>
+            </label>
+          </div>
+          <label class="flex items-center gap-2 text-body-md text-on-surface-variant">
+            <input type="checkbox" required class="rounded border-outline-strong text-primary focus:ring-primary">
+            <span>I agree to the TuitionConnect Terms and Conditions</span>
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Register as Student</button>
+        </form>
+
+        <!-- Parent Registration Form -->
+        <form id="parent-register-form" hidden class="flex flex-col gap-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Parent Full Name</span>
+              <input type="text" required placeholder="Mr. Ramesh Kumar" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Relationship with Student</span>
+              <select class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>Father</option>
+                <option>Mother</option>
+                <option>Legal Guardian</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Email Address</span>
+              <input type="email" required placeholder="ramesh.kumar@parent.in" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Mobile Number</span>
+              <input type="tel" required placeholder="+91 98450 54321" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+          <div class="p-md rounded bg-primary-container border border-outline flex flex-col gap-sm">
+            <div class="flex items-center gap-2 text-navy font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">link</span>
+              <span>Secure Student Linking</span>
+            </div>
+            <p class="font-body text-body-md text-on-primary-container">Enter your child&#39;s Student Invite Code to request linking. Student approval is required before records are shared.</p>
+            <input type="text" placeholder="e.g. TC-STU-8492" class="rounded border border-outline-strong bg-surface font-mono text-mono-sm text-navy focus:border-primary focus:ring-primary">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Password</span>
+              <input type="password" required placeholder="Minimum 8 characters" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-navy">Confirm Password</span>
+              <input type="password" required placeholder="Re-enter password" class="rounded border border-outline-strong bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </label>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Register as Parent</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let selectedRole = 'student';
+    let selectedTab = 'login';
+    const stuBtn = document.getElementById('role-student-btn');
+    const parBtn = document.getElementById('role-parent-btn');
+    const tabLogin = document.getElementById('tab-login');
+    const tabReg = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const stuRegForm = document.getElementById('student-register-form');
+    const parRegForm = document.getElementById('parent-register-form');
+    const loginSubmit = document.getElementById('login-submit-btn');
+
+    function syncView() {
+      stuBtn.className = selectedRole === 'student'
+        ? 'p-md rounded-md border-2 border-primary bg-primary-container text-left flex items-center gap-3'
+        : 'p-md rounded-md border border-outline bg-surface hover:border-primary text-left flex items-center gap-3';
+      parBtn.className = selectedRole === 'parent'
+        ? 'p-md rounded-md border-2 border-primary bg-primary-container text-left flex items-center gap-3'
+        : 'p-md rounded-md border border-outline bg-surface hover:border-primary text-left flex items-center gap-3';
+
+      tabLogin.className = selectedTab === 'login'
+        ? 'flex-1 py-2.5 border-b-2 border-primary font-label text-label-lg text-primary'
+        : 'flex-1 py-2.5 border-b-2 border-transparent font-label text-label-lg text-secondary-text hover:text-navy';
+      tabReg.className = selectedTab === 'register'
+        ? 'flex-1 py-2.5 border-b-2 border-primary font-label text-label-lg text-primary'
+        : 'flex-1 py-2.5 border-b-2 border-transparent font-label text-label-lg text-secondary-text hover:text-navy';
+
+      loginForm.hidden = selectedTab !== 'login';
+      stuRegForm.hidden = !(selectedTab === 'register' && selectedRole === 'student');
+      parRegForm.hidden = !(selectedTab === 'register' && selectedRole === 'parent');
+      loginSubmit.textContent = selectedRole === 'student' ? 'Sign In to Student Dashboard' : 'Sign In to Parent Dashboard';
+    }
+
+    stuBtn.addEventListener('click', () => { selectedRole = 'student'; syncView(); });
+    parBtn.addEventListener('click', () => { selectedRole = 'parent'; syncView(); });
+    tabLogin.addEventListener('click', () => { selectedTab = 'login'; syncView(); });
+    tabReg.addEventListener('click', () => { selectedTab = 'register'; syncView(); });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = selectedRole === 'student'
+        ? '../student-dashboard/StudentDashboard.html'
+        : '../parent-dashboard/ParentDashboard.html';
+    });
+    stuRegForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = '../student-dashboard/StudentDashboard.html';
+    });
+    parRegForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = '../parent-dashboard/ParentDashboard.html';
+    });
+
+    document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const stuPw = document.getElementById('stu-pw');
+    const strengthEl = document.getElementById('pw-strength');
+    if (stuPw && strengthEl) {
+      stuPw.addEventListener('input', () => {
+        const len = stuPw.value.length;
+        if (!len) { strengthEl.textContent = 'Strength: Enter password'; strengthEl.className = 'font-label text-label-md text-secondary-text'; }
+        else if (len < 6) { strengthEl.textContent = 'Strength: Weak (add more characters)'; strengthEl.className = 'font-label text-label-md text-error'; }
+        else if (len < 10) { strengthEl.textContent = 'Strength: Moderate'; strengthEl.className = 'font-label text-label-md text-warning'; }
+        else { strengthEl.textContent = 'Strength: Strong'; strengthEl.className = 'font-label text-label-md text-success'; }
+      });
+    }
+  </script>
+
+
+</body></html>

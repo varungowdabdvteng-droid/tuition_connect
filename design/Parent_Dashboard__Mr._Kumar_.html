@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard — TuitionConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ae228891f9f6471===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'secondary-blue': '#3B82F6',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#14213D',
+        'navy': '#14213D',
+        'on-navy': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'secondary-text': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2A1700',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex">
+
+    <!-- Parent Left Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-outline flex-col justify-between min-h-screen">
+      <div class="p-md flex flex-col gap-md">
+        <a href="../public-homepage/TuitionConnectHomepage.html" class="flex items-center gap-2.5 px-2 py-1">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-title text-title-md text-navy">TuitionConnect</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Parent sidebar">
+          <a href="ParentDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Dashboard</span>
+          </a>
+          <a href="#children" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">family_restroom</span><span>My Children</span>
+          </a>
+          <a href="#progress" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span><span>Academic Progress</span>
+          </a>
+          <a href="#attendance" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span><span>Attendance</span>
+          </a>
+          <a href="#tests" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span><span>Test Results</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span><span>Assignments</span>
+          </a>
+          <a href="#teachers" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span><span>Teacher Details</span>
+          </a>
+          <a href="#schedule" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span><span>Class Schedule</span>
+          </a>
+          <a href="#bookings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span><span>Bookings</span>
+          </a>
+          <a href="#messages" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span><span>Parent-Teacher Chat</span>
+          </a>
+          <a href="#notifications" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span><span>Notifications</span></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span>Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-md border-t border-outline">
+        <a href="../student-parent-portal/StudentParentPortal.html" class="flex items-center gap-3 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span><span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md lg:px-xl h-16 flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-sm text-navy">Parent Dashboard</h1>
+        <div class="flex items-center gap-md">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+            <span>Authorized Link: Rahul Kumar</span>
+          </span>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline">
+            <div class="w-9 h-9 rounded-full bg-navy text-on-navy flex items-center justify-center font-label text-label-lg">RK</div>
+            <div class="hidden md:block">
+              <p class="font-label text-label-lg text-navy leading-tight">Mr. Ramesh Kumar</p>
+              <p class="font-label text-label-md text-secondary-text">Parent Account</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md lg:p-xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-navy">Welcome back, Mr. Kumar.</h2>
+            <p class="font-body text-body-md text-secondary-text">Viewing authorized academic updates for your linked student.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-outline-strong bg-surface text-navy hover:bg-surface-variant font-label text-label-lg self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span>Download Academic Report</span>
+          </button>
+        </div>
+
+        <!-- Linked Child Overview Card -->
+        <section id="children" class="bg-surface border border-outline rounded-md p-lg flex flex-col md:flex-row md:items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn8sJ6pc7mX-wcn-ETkQrpqBCrQLd_6VKy8ppec-URAlejzAgn74WOhLnT4lnbXaIaqD1RbChh-ZI7YBrGuhWsZRItuRXhkl2Dg1sxp1GKERG-g8BDo0Eukox0dLk3B_xEsuKD86jCRtnc9YXs0L9Orhai3rzGbGomYvQq_AvF4jiuiF_nG0Lzzx9UKySNPMODJD6IOyJLCv71p8wXBPP0XmcSfE6LPHfhNnrjAF4zvwfM9egP7w" alt="Rahul Kumar" class="w-16 h-16 rounded-full object-cover border border-outline" data-stitch-original-src="820c9e3838060c5b===../../images/student_rahul.jpg">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-headline text-headline-sm text-navy">Rahul Kumar</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Class 10 • CBSE</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-0.5">Enrolled Subjects: Mathematics, Science, English</p>
+              <p class="font-body text-body-md text-secondary-text">Lead Tuition Teachers: Anil Kumar (Maths) • Priya Sharma (Science)</p>
+            </div>
+          </div>
+          <a href="#messages" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg text-center shrink-0">Message Teachers</a>
+        </section>
+
+        <!-- Progress Summary KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md">
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Attendance Percentage</p>
+            <p class="font-headline text-headline-md text-success tabular-nums mt-1">94.5%</p>
+            <p class="font-label text-label-md text-secondary-text mt-1">18 of 19 classes attended</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Lessons Completed</p>
+            <p class="font-headline text-headline-md text-navy tabular-nums mt-1">24 / 32</p>
+            <p class="font-label text-label-md text-secondary-text mt-1">75% syllabus covered</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Average Test Marks</p>
+            <p class="font-headline text-headline-md text-primary tabular-nums mt-1">86.4%</p>
+            <p class="font-label text-label-md text-secondary-text mt-1">+4.2% vs last month</p>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-lg">
+            <p class="font-label text-label-md text-secondary-text">Pending Assignments</p>
+            <p class="font-headline text-headline-md text-warning tabular-nums mt-1">2 Due</p>
+            <p class="font-label text-label-md text-secondary-text mt-1">Due Friday, 7:00 PM</p>
+          </article>
+        </div>
+
+        <!-- Academic Progress Chart + Monthly Attendance Overview -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <section id="progress" class="lg:col-span-7 bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+            <h3 class="font-title text-title-md text-navy">Subject-Wise Academic Progress</h3>
+            <div class="grid grid-cols-1 gap-md">
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span class="font-medium text-navy">Mathematics — Anil Kumar</span><span class="font-label text-label-md text-primary tabular-nums">88% Avg Test Score</span></div>
+                <div class="w-full h-3 rounded-full bg-surface-variant overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 88%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span class="font-medium text-navy">Science — Priya Sharma</span><span class="font-label text-label-md text-primary tabular-nums">82% Avg Test Score</span></div>
+                <div class="w-full h-3 rounded-full bg-surface-variant overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 82%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-md mb-1"><span class="font-medium text-navy">English — Recorded Course</span><span class="font-label text-label-md text-success tabular-nums">91% Avg Test Score</span></div>
+                <div class="w-full h-3 rounded-full bg-surface-variant overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 91%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="attendance" class="lg:col-span-5 bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md text-navy">December Attendance</h3>
+              <span class="font-label text-label-md text-success">18 Present • 1 Absent</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center font-label text-label-md">
+              <span class="text-secondary-text py-1">M</span><span class="text-secondary-text py-1">T</span><span class="text-secondary-text py-1">W</span><span class="text-secondary-text py-1">T</span><span class="text-secondary-text py-1">F</span><span class="text-secondary-text py-1">S</span><span class="text-secondary-text py-1">S</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">1</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">2</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">3</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">4</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">5</span>
+              <span class="py-1.5 rounded bg-surface-variant text-on-surface-variant tabular-nums">6</span>
+              <span class="py-1.5 rounded bg-surface-variant text-on-surface-variant tabular-nums">7</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">8</span>
+              <span class="py-1.5 rounded bg-error-container text-on-error-container tabular-nums">9</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">10</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">11</span>
+              <span class="py-1.5 rounded bg-success-container text-on-success-container tabular-nums">12</span>
+              <span class="py-1.5 rounded bg-surface-variant text-on-surface-variant tabular-nums">13</span>
+              <span class="py-1.5 rounded bg-surface-variant text-on-surface-variant tabular-nums">14</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Teacher Activity Feed -->
+        <section class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+          <h3 class="font-title text-title-md text-navy">Recent Teacher Activity &amp; Feedback</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline text-secondary-text">
+                  <th class="py-2 pr-4 font-label text-label-md">Teacher</th>
+                  <th class="py-2 pr-4 font-label text-label-md">Topic Covered</th>
+                  <th class="py-2 pr-4 font-label text-label-md">Latest Feedback</th>
+                  <th class="py-2 font-label text-label-md">Date</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-navy">Anil Kumar (Maths)</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Trigonometric Identities</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Strong problem-solving speed; practice 5 extra word problems.</td>
+                  <td class="py-3 text-secondary-text tabular-nums">16 Dec 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-navy">Priya Sharma (Science)</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Carbon &amp; Its Compounds</td>
+                  <td class="py-3 pr-4 text-on-surface-variant">Completed lab worksheet accurately on time.</td>
+                  <td class="py-3 text-secondary-text tabular-nums">15 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
